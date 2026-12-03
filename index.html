@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Maze Lab</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Maze Lab home">
+          <span class="brand-mark" aria-hidden="true">⌘</span>
+          <span>MAZE<span class="brand-light">LAB</span></span>
+        </a>
+        <span class="eyebrow">GENERATOR &amp; SOLVER</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow accent">A LITTLE LOGIC, A LOT OF WALLS</p>
+          <h1 id="page-title">Find your way<span class="title-dot">.</span></h1>
+          <p class="subtitle">Build a fresh maze, then watch the shortest route unfold.</p>
+        </div>
+        <div class="legend" aria-label="Maze legend">
+          <span><i class="legend-dot start"></i>Start</span>
+          <span><i class="legend-dot finish"></i>Finish</span>
+          <span><i class="legend-dot route"></i>Solution</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Maze playground">
+        <div class="maze-card">
+          <div class="maze-heading">
+            <div>
+              <span class="eyebrow">YOUR PLAYGROUND</span>
+              <h2>Maze <span id="maze-size">25 × 17</span></h2>
+            </div>
+            <div class="status" aria-live="polite">
+              <span class="status-indicator"></span>
+              <span id="status-text">Ready to explore</span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="maze" role="img" aria-label="Generated maze. Start is in the top-left and finish is in the bottom-right.">
+              Your browser does not support canvas.
+            </canvas>
+          </div>
+          <section class="comparison" aria-labelledby="comparison-title">
+            <div class="comparison-heading">
+              <span class="eyebrow" id="comparison-title">ALGORITHM COMPARISON</span>
+              <span class="comparison-hint">Run both on the same maze</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Algorithm</th>
+                  <th scope="col">Search time</th>
+                  <th scope="col">Path length</th>
+                  <th scope="col">Cells visited</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A*</th>
+                  <td id="astar-time">—</td>
+                  <td id="astar-distance">—</td>
+                  <td id="astar-visited">—</td>
+                </tr>
+                <tr>
+                  <th scope="row">BFS</th>
+                  <td id="bfs-time">—</td>
+                  <td id="bfs-distance">—</td>
+                  <td id="bfs-visited">—</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="comparison-note">Search time excludes animation. Path length is measured in moves.</p>
+          </section>
+          <div class="maze-footer">
+            <span><kbd>S</kbd> Start</span>
+            <span class="footer-divider">—</span>
+            <span><kbd>F</kbd> Finish</span>
+            <span class="footer-note" id="detail-text">Generate a maze to begin</span>
+          </div>
+        </div>
+
+        <aside class="control-card" aria-label="Maze controls">
+          <div class="control-heading">
+            <span class="eyebrow">CONTROL PANEL</span>
+            <span class="sparkle" aria-hidden="true">✳</span>
+          </div>
+
+          <label class="field-label" for="columns">
+            <span>Columns</span>
+            <output id="columns-value">25</output>
+          </label>
+          <input id="columns" type="range" min="15" max="39" step="2" value="25">
+          <div class="range-ends"><span>15</span><span>39</span></div>
+
+          <label class="field-label rows-label" for="rows">
+            <span>Rows</span>
+            <output id="rows-value">17</output>
+          </label>
+          <input id="rows" type="range" min="9" max="27" step="2" value="17">
+          <div class="range-ends"><span>9</span><span>27</span></div>
+
+          <label class="field-label speed-label" for="speed">
+            <span>Animation speed</span>
+          </label>
+          <select id="speed">
+            <option value="50">Relaxed</option>
+            <option value="20" selected>Balanced</option>
+            <option value="4">Quick</option>
+          </select>
+
+          <div class="algorithm-control">
+            <span class="field-label">Solver algorithm</span>
+            <div class="algorithm-tabs" role="tablist" aria-label="Solver algorithm">
+              <button id="bfs-tab" class="algorithm-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-algorithm="bfs">BFS</button>
+              <button id="astar-tab" class="algorithm-tab active" type="button" role="tab" aria-selected="true" tabindex="0" data-algorithm="astar">A*</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="generate" class="button button-primary" type="button">
+              <span aria-hidden="true">↻</span> New maze
+            </button>
+            <button id="solve" class="button button-secondary" type="button" disabled>
+              <span aria-hidden="true">⌁</span> Solve maze
+            </button>
+          </div>
+          <p class="algorithm-note"><span class="note-icon" aria-hidden="true">i</span><span id="algorithm-note-text">A* uses Manhattan distance to find a shortest route. Both solver options find shortest paths.</span></p>
+        </aside>
+      </section>
+      <footer class="page-footer">MADE FOR THE JOY OF GETTING LOST <span>·</span> THEN FOUND</footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
